@@ -722,6 +722,9 @@ function customOriginPattern(raw) {
   if (u.protocol === 'https:') return `https://${u.hostname}/*`;
   if (u.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(u.hostname))
     return `http://${u.hostname}/*`;
+  // Local-model LAN hosts explicitly allowed in optional_host_permissions.
+  if (u.protocol === 'http:' && u.hostname === '192.168.0.190')
+    return `http://${u.hostname}/*`;
   return null;
 }
 
